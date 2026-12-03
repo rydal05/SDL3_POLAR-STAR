@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.10)
 project(SDL3_Shmup CXX)
 
+set(CMAKE_CXX_STANDARD 20)
+
 find_package(SDL3 REQUIRED CONFIG)
 find_package(SDL3_image REQUIRED CONFIG)
 

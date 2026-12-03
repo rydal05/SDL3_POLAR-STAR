@@ -1,12 +1,25 @@
 # Polar Star
 
-A 2D game engine written entirely in C/C++ and Simple DirectMedia Layer 3.
+A crossplatform 2D game engine written entirely in C/C++20 with Simple DirectMedia Layer 3, built in CMake. This is a reimagining of the hit 2004 indie platformer, Cave Story, as a Shoot 'em Up.
 
 ## Features
 
-Memory efficient lightweight entitiy management
-Practical usage of programming patterns
-Cross-compatible platform compiling code
+1. Memory efficient lightweight entitiy management
+    - Utilizes smart pointers and move semantics with carefully designed ownership & management. Implements custom heap for bullet and enemy management on the fly & to maintain consistent memory usage and precisely defined ceiling for usage.
+2. Practical asset caching & memory usage
+3. Practical usage of programming patterns
+    - Singleton managers (asset & logic)
+    - Command for rebindable controls
+    - Finite state machine to manage game modes & player class
+    - Flyweight for resource sharing & reuse denoting between intrinsic and extrinsic data
+4. Cross-compatible platform compiling code
+5. Strong typing & performance oriented design with targeted platforms in mind
+6. Class hierarchy + carefully implemented inheritance tree
+7. Clearly designated class resposibilities
+    - Weapons maintain behavior 
+    - Player maintains movement & toolkit behavior
+    - Bullets each individual maintain collision and hit rules
+
 
 ## Building
 

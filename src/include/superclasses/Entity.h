@@ -8,7 +8,7 @@ public:
 	virtual void Update(double dt) = 0;
 	virtual void Render() = 0;
 	virtual ~Entity() {
-		SDL_free(m_sprite);
+		delete m_sprite;
 	}
 
 	SDL_Texture *m_GetTexture() {
@@ -22,6 +22,7 @@ public:
 protected:
 	Entity(const char *path) : m_sprite(new Sprite(path)) {}
 	Sprite *m_sprite;
+	
 };
 
 #endif

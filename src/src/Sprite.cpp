@@ -8,14 +8,12 @@
 Sprite::Sprite(const char *filepath) {
 	char *new_filepath = NULL;
 	SDL_asprintf(&new_filepath, "%s%s", SDL_GetBasePath(), filepath);
-	SDL_Surface *retrieveSurface = ResourceManager::GetInstance().GetSurface(new_filepath);
-	m_texture = SDL_CreateTextureFromSurface(GameDefs::g_renderer, retrieveSurface);
+	m_texture = ResourceManager::GetInstance().GetTexture(new_filepath);
 	SDL_free(new_filepath);
-	SDL_Log("SPRITE CREATED");
+	SDL_Log("NEW SPRITE CREATED");
 }
 
 Sprite::~Sprite() {
-	SDL_DestroyTexture(m_texture);
 }
 
 void Sprite::Draw_Src(float x, float y, float w, float h) {

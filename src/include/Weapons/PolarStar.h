@@ -30,7 +30,7 @@ public:
 	void Shoot() {
 		SDL_Log("FIRED FROM POLARSTAR UNSPECIFIED SHOT TYPE");
 
-		Queue::getInstance().insert_bullets(new Bul_PS(owner->getSprite()->get_dst(), -1, -1));
+		Queue::getInstance().insert_bullets(std::make_unique<Bul_PS> (owner->getSprite()->get_dst(), -1, -1));
 	}
 
 private:
