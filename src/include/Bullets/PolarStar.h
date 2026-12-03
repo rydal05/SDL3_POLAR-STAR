@@ -13,8 +13,15 @@ public:
 		m_sprite->Draw_Siz(11.0f, 4.0f);
 	}
 
+	~Bul_PS(){
+		Bullet::~Bullet();
+	}
+
 	virtual void Update(double dt) override {
 		m_sprite->Offset_X(X_speed * direction);
+		if(m_sprite->get_X() > GameDefs::WindowWidth){
+			Bul_PS::~Bul_PS();
+		}
 	}
 
 	virtual void Render() override {
