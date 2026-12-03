@@ -18,8 +18,6 @@ public:
 	Sprite *getSprite() {
 		return this->m_sprite;
 	}
-	
-	
 
 protected:
 	Entity(const char *path) : m_sprite(new Sprite(path)) {}

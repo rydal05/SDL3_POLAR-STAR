@@ -27,16 +27,12 @@ public:
 		m_sprite->Render();
 	};
 
-	void Shoot() {
-		Queue::getInstance().insert_bullets(new Bul_PS(owner->getSprite()->get_dst(), -1, -1));
-	}
+	
 
 private:
 	float stats[(int)(weapondefs::STATS_SIZE)][4] = {0};
 	float offset_X = 12.0f;
 	float offset_Y = 9.0f;
-
-	
 };
 
 #endif
