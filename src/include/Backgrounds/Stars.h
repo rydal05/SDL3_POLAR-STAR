@@ -21,7 +21,7 @@ public:
 	}
 
 	~Star() {
-		SDL_free(m_sprite);
+		
 	}
 
 	void Update(double dt) override {
