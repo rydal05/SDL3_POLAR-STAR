@@ -11,6 +11,7 @@ public:
 	static ResourceManager &GetInstance();
 
 	SDL_Surface *GetSurface(std::string filepath);
+	SDL_Texture *GetTexture(std::string filepath);
 
 private:
 	ResourceManager();
@@ -18,6 +19,7 @@ private:
 	ResourceManager operator=(ResourceManager const &);
 
 	std::unordered_map<std::string, SDL_Surface *> m_surfaces;
+	std::unordered_map<std::string, SDL_Texture *> m_textures;
 };
 
 #endif
