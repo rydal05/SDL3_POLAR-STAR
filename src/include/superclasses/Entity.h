@@ -8,7 +8,7 @@ public:
 	virtual void Update(double dt) = 0;
 	virtual void Render() = 0;
 	virtual ~Entity() {
-		SDL_free(m_sprite);
+		m_sprite->~Sprite();
 	}
 
 	SDL_Texture *m_GetTexture() {
