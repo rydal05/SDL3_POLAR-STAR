@@ -36,6 +36,8 @@ public:
 
 protected:
 	SDL_FPoint coreOffset{8.0f, 10.0f};
+	std::uint16_t heldFrames;
+	std::uint8_t weaponIDX;
 	SDL_Gamepad *m_gamepad{NULL};
 	Weapon *arsenal[(int)(weapondefs::WEAPON_LIST_SIZE)] = {NULL}; // weapons are now a dedicated type of memory
 	Weapon *curwep{NULL};
@@ -43,8 +45,6 @@ protected:
 	char name[16];
 	int chargeLevel;
 	bool held;
-	std::uint16_t heldFrames;
-	std::uint8_t weaponIDX;
 };
 
 #endif
