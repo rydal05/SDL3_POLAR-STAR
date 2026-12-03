@@ -13,13 +13,8 @@ public:
 		m_sprite->Draw_Siz(11.0f, 4.0f);
 	}
 
-	~Bul_PS(){
-		
-	}
-
 	virtual void Update(double dt) override {
 		m_sprite->Offset_X(X_speed * direction);
-		if(offScreen()) endOfLifetime();
 	}
 
 	virtual void Render() override {
