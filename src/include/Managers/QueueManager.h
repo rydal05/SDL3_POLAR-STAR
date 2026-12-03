@@ -6,6 +6,7 @@
 #include "superclasses/Bullet.h"
 #include "superclasses/Entity.h"
 
+#include <memory>
 #include <mutex>
 #include <vector>
 
@@ -39,7 +40,11 @@ public:
 
 		for (auto &bullet : bullets) {
 			bullet->Update(dt);
+			if (bullet->offScreen()) bullet->endOfLifetime();
 		}
+		std::erase_if(bullets, [](const auto &bul) { return bul->isEndOfLifetime(); });
+
+		// special bullet updater for things out of scope
 	}
 
 	void insert_player(ActorPlayer *plr) {
@@ -50,8 +55,8 @@ public:
 		entities.push_back(enm);
 	}
 
-	void insert_bullets(Bullet *bul) {
-		bullets.push_back(bul);
+	void insert_bullets(std::unique_ptr<Bullet> bul) {
+		bullets.emplace_back(std::move(bul));
 	}
 
 private:
@@ -61,7 +66,7 @@ private:
 
 	std::vector<ActorPlayer *> players;
 	std::vector<Entity *> entities;
-	std::vector<Bullet *> bullets;
+	std::vector<std::unique_ptr<Bullet>> bullets;
 };
 
 #endif

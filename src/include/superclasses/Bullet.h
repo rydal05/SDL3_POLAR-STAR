@@ -27,9 +27,19 @@ public:
 	void travel();
 	bool collision(); // defines how bullets interact with colliding with things (hitbox size for example)
 	void onHit();	  // determines on hit effects and other functions that follow
-	bool offScreen();
+	bool offScreen() {
+		const SDL_FRect pos = m_sprite->get_dst();
+		return pos.x > GameDefs::WindowWidth || pos.x + pos.w < 0.0f ||
+			   pos.y > GameDefs::WindowHeight || pos.y + pos.h < 0.0f;
+	} // reports if offscreen
+	void endOfLifetime() {
+		pendingDeletion = true;
+	}
+
+	bool isEndOfLifetime() const { return pendingDeletion; }
 
 protected:
+	bool pendingDeletion = false;
 };
 
 #endif
