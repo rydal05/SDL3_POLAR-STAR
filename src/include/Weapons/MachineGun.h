@@ -8,9 +8,9 @@
 
 #include "Managers/QueueManager.h"
 
-class PolarStar : public Weapon {
+class MachineGun : public Weapon {
 public:
-	PolarStar(Entity *callee) : Weapon("assets/img/Polar_Star_Players.bmp") {
+	MachineGun(Entity *callee) : Weapon("assets/img/Polar_Star_Players.bmp") {
 		this->owner = callee;
 
 		m_sprite->Draw_Src(51, 6, 9, 3);
@@ -18,7 +18,7 @@ public:
 		m_sprite->Draw_Siz(9, 3);
 		// ok so i can either explicitly state weapon stats in here but that FEELS intrinically wasteful like I don't know if it would be better to manage that entirely within the weapondefs header but in here it is a lot easier to look at specific stats for weapons when i want to rather than looking through a giant disgusting list
 	}
-	~PolarStar() {}
+	~MachineGun() {}
 
 	virtual void Update(double dt) override {
 		m_sprite->Draw_Dst(owner->getSprite()->get_X() + offset_X, owner->getSprite()->get_Y() + offset_Y);
