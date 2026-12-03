@@ -14,7 +14,6 @@ Sprite::Sprite(const char *filepath) {
 }
 
 Sprite::~Sprite() {
-	SDL_DestroyTexture(m_texture);
 }
 
 void Sprite::Draw_Src(float x, float y, float w, float h) {
